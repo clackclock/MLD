@@ -98,7 +98,6 @@
     }
     
     function printChecked() {
-      const hiddenRows = [];
       document.querySelectorAll('#main tr, #m2 tr').forEach(row => {
         // keep header rows in both tables
         if (row.querySelectorAll('th').length === row.cells.length) {
@@ -107,17 +106,18 @@
 
         const checkbox = row.querySelector('input[type="checkbox"]');
         if (checkbox && !checkbox.checked) {
-          hiddenRows.push(row);
-          row.style.display = 'none';
+          row.classList.add('hide-on-print');
         }
       });
 
-      window.onafterprint = () => {
-        hiddenRows.forEach(row => row.style.display = '');
-        window.onafterprint = null;
-      };
-
       window.print();
+
+      // Remove class after print dialog closes (with delay for mobile)
+      setTimeout(() => {
+        document.querySelectorAll('.hide-on-print').forEach(row => {
+          row.classList.remove('hide-on-print');
+        });
+      }, 500);
     }
     
     function addStudent(){
@@ -333,6 +333,9 @@
       .tabcontent{
         width:100%;
         align-content: center;
+      }
+      .hide-on-print {
+        display: none !important;
       }
     }
   </style>
