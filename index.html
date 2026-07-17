@@ -93,14 +93,30 @@
     loadOldStudents();
   </script>
   <script >
-    function printDiv() {
-      var divToPrint = document.getElementById('areaToPrint');
-      newWin = window.open("");
-      newWin.document.write(divToPrint.outerHTML);
-      newWin.print();
-      newWin.close();
+    function printer() {
+      window.print();
     }
-    function printer(){
+    
+    function printChecked() {
+      const hiddenRows = [];
+      document.querySelectorAll('#main tr, #m2 tr').forEach(row => {
+        // keep header rows in both tables
+        if (row.querySelectorAll('th').length === row.cells.length) {
+          return;
+        }
+
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        if (checkbox && !checkbox.checked) {
+          hiddenRows.push(row);
+          row.style.display = 'none';
+        }
+      });
+
+      window.onafterprint = () => {
+        hiddenRows.forEach(row => row.style.display = '');
+        window.onafterprint = null;
+      };
+
       window.print();
     }
     
@@ -359,7 +375,7 @@
           </tr>
         </table>
 
-        <button class="button-30" onclick="printer()"> Print </button>
+        <button class="button-30" onclick="printChecked()"> Print </button>
       </div>
 
       <div id = "g4" class = "tabcontent"  >
@@ -378,7 +394,7 @@
           </tr>
         </table>
 
-        <button class="button-30" onclick="printer()"> Print </button>
+        <button class="button-30" onclick="printChecked()"> Print </button>
       </div>
       
       <div class = "tabcontent" id = "g2">
