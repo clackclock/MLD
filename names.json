@@ -1,19 +1,25 @@
 {
     "Names": [
         {"n": "Acadia"},{"n": "Aiden"},
+        {"n": "Augie"},
         {"n": "Bali"},
         {"n": "Bing Ren"},{"n": "陈如武"},
         {"n": "Clark"},{"n": "Cora"},
         {"n": "Daniela"},
+        {"n": "Daniel"},
         {"n": "Eliza"},{"n": "EnEn"},
-        {"n": "Farren"}, {"n": "火箭"},
+        {"n": "Farren"}, 
+        {"n": "Hui Yan"},
+        {"n": "火箭"},
         {"n": "Isabelle"},{"n": "Jackson"},
         {"n": "Jasper"}, {"n": "Luisa"},
         {"n": "Mei"},{"n": "Michelle"},
         {"n": "Penelope"},{"n": "Rui He"},
         {"n": "Rui Rui"},
         {"n": "Sophie"},{"n": "Steven"},
-        {"n": "Tai"},{"n": "Yu Jia"},
+        {"n": "Tai"},
+        {"n": "Yu Feng"},
+        {"n": "Yu Jia"},
         {"n": "Yu Xian"}
     ]
 }
